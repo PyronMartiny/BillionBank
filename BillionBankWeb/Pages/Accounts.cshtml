@@ -1,0 +1,78 @@
+﻿@page
+@model BillionBankWeb.Pages.AccountsModel
+@{
+    ViewData["Title"] = "My Accounts - Billion Bank";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Welcome, @Model.CustomerName!</h2>
+        <div>
+            <a asp-page="/Transfer" class="btn btn-primary me-2">Transfer Money</a>
+            <a asp-page="/EditProfile" class="btn btn-secondary me-2">Edit Profile</a>
+            <form method="post" asp-page-handler="Logout" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">My Accounts</h4>
+            <a asp-page="/CreateAccount" class="btn btn-light btn-sm">
+                + Apply for Additional Account
+            </a>
+        </div>
+        <div class="card-body">
+            @if (Model.Accounts != null && Model.Accounts.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Account Number</th>
+                                <th>Balance</th>
+                                <th>Creation Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var acc in Model.Accounts)
+                            {
+                                <tr>
+                                    <td><strong>@acc.AccountNumber</strong></td>
+                                    <td>@acc.Balance.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-ZA"))</td>
+                                    <td>@acc.CreationDate.ToString("dd-MM-yyyy", System.Globalization.CultureInfo.InvariantCulture)</td>
+                                    <td>
+                                        <a asp-page="/AccountDetails" asp-route-accountId="@acc.AccountID" class="btn btn-sm btn-info">View Details</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info">
+                    <p class="mb-0">No accounts found. <a asp-page="/CreateAccount" class="btn btn-primary btn-sm">Create your first account</a> to get started!</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>

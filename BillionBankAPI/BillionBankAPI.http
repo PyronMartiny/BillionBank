@@ -1,0 +1,6 @@
+@BillionBankAPI_HostAddress = http://localhost:5211
+
+GET {{BillionBankAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

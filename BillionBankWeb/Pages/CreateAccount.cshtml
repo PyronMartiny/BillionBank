@@ -1,0 +1,105 @@
+﻿@page
+@model BillionBankWeb.Pages.CreateAccountModel
+@{
+    ViewData["Title"] = "Apply for Additional Account - Billion Bank";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Apply for Additional Account</h3>
+                </div>
+                <div class="card-body">
+                    <a asp-page="/Accounts" class="btn btn-secondary mb-3">← Back to Accounts</a>
+
+                    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @Model.SuccessMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <div class="mb-4">
+                        <h5>Account Information</h5>
+                        <p class="text-muted">
+                            @if (Model.ExistingAccountCount == 0)
+                            {
+                                <text>You currently have no accounts. Create your first account to get started!</text>
+                            }
+                            else if (Model.ExistingAccountCount == 1)
+                            {
+                                <text>You currently have <strong>1 account</strong>. You can apply for additional accounts.</text>
+                            }
+                            else
+                            {
+                                <text>You currently have <strong>@Model.ExistingAccountCount accounts</strong>. You can apply for additional accounts.</text>
+                            }
+                        </p>
+                        <div class="alert alert-info">
+                            <strong>Note:</strong> 
+                            @if (Model.ExistingAccountCount == 0)
+                            {
+                                <text>Your first account will be credited with <strong>R100</strong> as a welcome bonus.</text>
+                            }
+                            else
+                            {
+                                <text>Additional accounts start with a balance of <strong>R0.00</strong>. You can transfer funds from your existing accounts.</text>
+                            }
+                        </div>
+                    </div>
+
+                    <form method="post">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                @if (Model.ExistingAccountCount == 0)
+                                {
+                                    <text>Create My First Account</text>
+                                }
+                                else
+                                {
+                                    <text>Apply for Additional Account</text>
+                                }
+                            </button>
+                        </div>
+                    </form>
+
+                    @if (Model.NewAccount != null)
+                    {
+                        <div class="mt-4">
+                            <div class="card border-success">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0">Account Created Successfully!</h5>
+                                </div>
+                                <div class="card-body">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Account Number:</dt>
+                                        <dd class="col-sm-8"><strong>@Model.NewAccount.AccountNumber</strong></dd>
+                                        
+                                        <dt class="col-sm-4">Initial Balance:</dt>
+                                        <dd class="col-sm-8">@Model.NewAccount.Balance.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-ZA"))</dd>
+                                        
+                                        <dt class="col-sm-4">Created On:</dt>
+                                        <dd class="col-sm-8">@Model.NewAccount.CreationDate.ToString("dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)</dd>
+                                    </dl>
+                                    <div class="mt-3">
+                                        <a asp-page="/Accounts" class="btn btn-primary">View All Accounts</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

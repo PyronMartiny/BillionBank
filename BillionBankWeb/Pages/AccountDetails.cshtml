@@ -1,0 +1,51 @@
+﻿@page
+@model BillionBankWeb.Pages.AccountDetailsModel
+@{
+    ViewData["Title"] = "Account Details";
+}
+
+<h2>Account Details</h2>
+
+@if (Model.Account != null)
+{
+    <p><strong>Account Number:</strong> @Model.Account.AccountNumber</p>
+    <p><strong>Balance:</strong> @Model.Account.Balance.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-ZA"))</p>
+    <p><strong>Created On:</strong> @Model.Account.CreationDate.ToString("dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)</p>
+
+    <h3>Transactions</h3>
+
+    @if (Model.Account.Transactions != null && Model.Account.Transactions.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Source Account</th>
+                    <th>Destination Account</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Account.Transactions)
+                {
+                    <tr>
+                        <td>@t.TransactionID</td>
+                        <td>@t.SourceAccountID</td>
+                        <td>@t.DestinationAccountID</td>
+                        <td>@t.Amount.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-ZA"))</td>
+                        <td>@t.TransactionDate.ToString("dd-MM-yyyy HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No transactions found for this account.</p>
+    }
+}
+else
+{
+    <p>Account not found.</p>
+}

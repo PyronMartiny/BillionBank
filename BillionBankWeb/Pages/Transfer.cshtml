@@ -1,0 +1,73 @@
+@page
+@model BillionBankWeb.Pages.TransferModel
+@{
+    ViewData["Title"] = "Transfer Money - Billion Bank";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Transfer Money</h3>
+                </div>
+                <div class="card-body">
+                    <a asp-page="/Accounts" class="btn btn-secondary mb-3">← Back to Accounts</a>
+
+                    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @Model.SuccessMessage
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="TransferRequest.SourceAccountID" class="form-label">From Account *</label>
+                            <select asp-for="TransferRequest.SourceAccountID" class="form-select" required>
+                                <option value="">-- Select Source Account --</option>
+                                @foreach (var account in Model.Accounts)
+                                {
+                                    <option value="@account.AccountID">
+                                        @account.AccountNumber - Balance: @account.Balance.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-ZA"))
+                                    </option>
+                                }
+                            </select>
+                            <span asp-validation-for="TransferRequest.SourceAccountID" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TransferRequest.DestinationAccountID" class="form-label">To Account *</label>
+                            <input asp-for="TransferRequest.DestinationAccountID" class="form-control" type="number" placeholder="Enter destination account ID" required />
+                            <small class="form-text text-muted">Enter the Account ID of the destination account.</small>
+                            <span asp-validation-for="TransferRequest.DestinationAccountID" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TransferRequest.Amount" class="form-label">Amount (R) *</label>
+                            <input asp-for="TransferRequest.Amount" class="form-control" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+                            <span asp-validation-for="TransferRequest.Amount" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-warning">
+                            <strong>Note:</strong> Once a transfer is completed, it cannot be reversed. Please verify all details before confirming.
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Transfer Money</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
